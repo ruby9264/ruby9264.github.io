@@ -20,7 +20,7 @@ export const EDUCATION: EducationSlot[] = [
     title: 'BSc (Hons) Business Computing & Information Systems',
     institution: 'Strategy First College — University of Lancashire',
     dates: '2026 · Final year · expected early 2027',
-    links: [{ label: 'View academic evidence', href: '' }],
+    links: [{ label: 'View academic evidence', href: '/media/sample-evidence.svg', sample: true }],
   },
   {
     slot: 'SAVE FILE 02',
@@ -29,7 +29,7 @@ export const EDUCATION: EducationSlot[] = [
     subtitle: 'Computing with Business Management',
     institution: 'NMA College, Faculty of Information Technology',
     dates: '2023 – 2025',
-    links: [{ label: 'View diploma', href: '' }],
+    links: [{ label: 'View diploma', href: '/media/sample-evidence.svg', sample: true }],
   },
   {
     slot: 'SAVE FILE 03',
@@ -37,7 +37,7 @@ export const EDUCATION: EducationSlot[] = [
     title: 'BA English',
     institution: 'East Yangon University',
     dates: '2022 – 2025',
-    links: [{ label: 'View degree', href: '' }],
+    links: [{ label: 'View degree', href: '/media/sample-evidence.svg', sample: true }],
   },
 ]
 
@@ -55,29 +55,29 @@ export const CERTIFICATIONS: Certification[] = [
     name: 'AI-Powered Youth Entrepreneurship',
     provider: 'Strategy First International College',
     year: '2026',
-    links: [{ label: 'View certificate', href: '' }],
+    links: [{ label: 'View certificate', href: '/media/sample-evidence.svg', sample: true }],
   },
   {
     name: 'Essential Skills for Business Careers',
     provider: 'Strategy First International College',
     year: '2026',
-    links: [{ label: 'View certificate', href: '' }],
+    links: [{ label: 'View certificate', href: '/media/sample-evidence.svg', sample: true }],
   },
-  { name: 'International Trade Basic Course', provider: 'Trade Training Institute', year: '2026', links: [{ label: 'View certificate', href: '' }] },
+  { name: 'International Trade Basic Course', provider: 'Trade Training Institute', year: '2026', links: [{ label: 'View certificate', href: '/media/sample-evidence.svg', sample: true }] },
   {
     name: 'Power BI for Business Intelligence',
     provider: 'WaiLin',
     year: '2026',
-    links: [{ label: 'View training evidence', href: '' }],
+    links: [{ label: 'View training evidence', href: '/media/sample-evidence.svg', sample: true }],
   },
-  { name: 'Crash Course: AI & Machine Learning', provider: 'VIT Chennai, India', year: '2024', links: [{ label: 'View certificate', href: '' }] },
+  { name: 'Crash Course: AI & Machine Learning', provider: 'VIT Chennai, India', year: '2024', links: [{ label: 'View certificate', href: '/media/sample-evidence.svg', sample: true }] },
   {
     name: 'Crash Course: Embedded Systems & IoT Design',
     provider: 'VIT Chennai, India',
     year: '2024',
-    links: [{ label: 'View certificate', href: '' }],
+    links: [{ label: 'View certificate', href: '/media/sample-evidence.svg', sample: true }],
   },
-  { name: 'Youth Leadership & Wellbeing Program', provider: 'Art of Living Myanmar', year: '2023', links: [{ label: 'View certificate', href: '' }] },
+  { name: 'Youth Leadership & Wellbeing Program', provider: 'Art of Living Myanmar', year: '2023', links: [{ label: 'View certificate', href: '/media/sample-evidence.svg', sample: true }] },
 ]
 
 export const EDUCATION_HEADING = 'Education & certifications'

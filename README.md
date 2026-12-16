@@ -68,6 +68,14 @@ links: [
 
 Put local files in `public/media/`, then use `/media/filename.pdf` in the data. Shared Drive or other external links must allow visitors to view them. The link renderer supports HTTP(S) URLs and local public paths.
 
+Sample links are already populated for every education, training and experience entry using `/media/sample-evidence.svg`. Empty project destinations use Ruby's GitHub profile image as a temporary preview; existing live websites and Figma prototypes are retained. Each placeholder has `sample: true`, which adds a visible `(sample)` label. Media opens in a new tab only when the visitor clicks, with no embedded preview on the portfolio.
+
+To replace a sample, edit the entry's `href` in `src/data/education.ts`, `src/data/experience.ts` or `src/data/projects.ts`, then remove `sample: true` (or set it to `false`). For example:
+
+```ts
+{ label: 'View certificate', href: '/media/my-certificate.pdf' }
+```
+
 Case studies support `problem`, `research`, `analysis`, `solution`, `deliverables`, `evaluation` and `lessons`, in that order. Empty sections stay hidden. Add your own evaluation results and reflections when ready; the site does not invent outcomes. No unbuilt telecommunications study is listed as completed work.
 
 ## Downloadable CV

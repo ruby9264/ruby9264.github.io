@@ -33,9 +33,9 @@ export const PROJECTS: Project[] = [
     overview: 'My final-year ISP brings business computing into a practical digital platform. ExpressTics is a bus booking website, with a live application available to explore.',
     links: [
       { label: 'Explore live website', href: 'https://expresstics.wasmer.app/' },
-      { label: 'View source code', href: '' },
-      { label: 'View ISP report', href: '' },
-      { label: 'View project demo', href: '' },
+      { label: 'View source code', href: 'https://github.com/ruby9264.png', sample: true },
+      { label: 'View ISP report', href: 'https://github.com/ruby9264.png', sample: true },
+      { label: 'View project demo', href: 'https://github.com/ruby9264.png', sample: true },
     ],
     caseStudy: {
       problem: 'Bus travel involves finding a route and organising a booking. ExpressTics focuses on bringing that journey into a digital service.',
@@ -57,8 +57,8 @@ export const PROJECTS: Project[] = [
     links: [
       { label: 'View research prototype', href: 'https://www.figma.com/proto/6DM2osnEMw0IVMFPxTkUjI/EcoFootPrint?node-id=123-94&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1' },
       { label: 'Explore Figma prototype', href: 'https://www.figma.com/proto/6DM2osnEMw0IVMFPxTkUjI/EcoFootPrint?node-id=300-5885&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1' },
-      { label: 'View project report', href: '' },
-      { label: 'View achievement & media', href: '' },
+      { label: 'View project report', href: 'https://github.com/ruby9264.png', sample: true },
+      { label: 'View achievement & media', href: 'https://github.com/ruby9264.png', sample: true },
     ],
     caseStudy: {
       problem: 'Tourism booking transparency and environmental preservation presented connected challenges for a digital eco-tourism service in Myanmar.',
@@ -79,8 +79,8 @@ export const PROJECTS: Project[] = [
     overview: 'Analysed stakeholders, requirements and processes using system analysis and Soft Systems Methodology. Translated that analysis into business documentation, user flows and dashboard interface designs.',
     links: [
       { label: 'Explore Figma prototype', href: 'https://www.figma.com/proto/R4kJnmh78PqPtCZ7V0WG9G/Project-Management-Dashboard--Infinity-Games?node-id=0-3&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=0%3A3' },
-      { label: 'View business analysis report', href: '' },
-      { label: 'View process models', href: '' },
+      { label: 'View business analysis report', href: 'https://github.com/ruby9264.png', sample: true },
+      { label: 'View process models', href: 'https://github.com/ruby9264.png', sample: true },
     ],
     caseStudy: {
       problem: 'Explore the requirements and processes behind a project management dashboard, making the system understandable to the people using it.',
@@ -99,7 +99,7 @@ export const PROJECTS: Project[] = [
     context: 'Web Development Modules · 2023–2026',
     tags: [{ label: 'Digital Solutions' }, { label: 'Web Development' }, { label: 'System Documentation' }],
     overview: 'Developed web systems using HTML, CSS, JavaScript, native PHP and MySQL, supported by requirements and system documentation.',
-    links: [{ label: 'View live projects', href: '' }, { label: 'View source code', href: '' }, { label: 'View project documentation', href: '' }],
+    links: [{ label: 'View live projects', href: 'https://github.com/ruby9264.png', sample: true }, { label: 'View source code', href: 'https://github.com/ruby9264.png', sample: true }, { label: 'View project documentation', href: 'https://github.com/ruby9264.png', sample: true }],
     caseStudy: {
       problem: 'Translate retail and social media platform requirements into usable web interfaces and supporting data systems.',
       research: '',
@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
     context: 'Database Modules · 2024–2026',
     tags: [{ label: 'Information Management' }, { label: 'SQL' }, { label: 'Data Modelling' }],
     overview: 'Designed normalised relational schemas across business scenarios including rental, recruitment, booking, transport and supply. Connected business requirements, stakeholder analysis and database modelling.',
-    links: [{ label: 'View database models', href: '' }, { label: 'View SQL & source code', href: '' }, { label: 'View system documentation', href: '' }],
+    links: [{ label: 'View database models', href: 'https://github.com/ruby9264.png', sample: true }, { label: 'View SQL & source code', href: 'https://github.com/ruby9264.png', sample: true }, { label: 'View system documentation', href: 'https://github.com/ruby9264.png', sample: true }],
     caseStudy: {
       problem: 'Represent different business activities as consistent, maintainable relational data structures.',
       research: '',

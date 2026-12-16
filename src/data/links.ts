@@ -1,5 +1,5 @@
 /** Add a public URL or a /media/file.pdf path. Empty URLs are hidden. */
-export type EvidenceLink = { label: string; href: string }
+export type EvidenceLink = { label: string; href: string; sample?: boolean }
 
 export function evidenceHref(href: string): string | null {
   const value = href.trim()

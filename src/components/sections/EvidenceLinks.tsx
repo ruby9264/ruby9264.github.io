@@ -12,7 +12,7 @@ export function EvidenceLinks({ links }: { links: EvidenceLink[] }) {
       {visible.map((link) => (
         <li key={`${link.label}-${link.href}`}>
           <a href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 font-ui text-small font-semibold underline">
-            {link.label}<GlyphExternal aria-hidden="true" className="flex-none" />
+            {link.label}{link.sample ? <span className="font-normal text-[color:var(--ink-mute)]">(sample)</span> : null}<GlyphExternal aria-hidden="true" className="flex-none" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
