@@ -85,7 +85,7 @@ export const CERTIFICATIONS: Certification[] = [
     name: 'Power BI for Business Intelligence',
     provider: 'WaiLin',
     year: '2026',
-    links: [{ label: 'View certificate', href: '/media/RUBY-PowerBI.pdf', sample: true }],
+    links: [{ label: 'View certificate', href: '/media/RUBY_PowerBI.pdf', sample: true }],
   },
   { name: 'Crash Course: AI & Machine Learning', provider: 'VIT Chennai, India', year: '2024', links: [{ label: 'View certificate', href: '/media/AI-ML-ruby.jpg', sample: true }] },
   {
