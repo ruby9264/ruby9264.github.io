@@ -92,9 +92,9 @@ export const CERTIFICATIONS: Certification[] = [
     name: 'Crash Course: Embedded Systems & IoT Design',
     provider: 'VIT Chennai, India',
     year: '2024',
-    links: [{ label: 'View certificate', href: '/media/sample-evidence.svg', sample: true }],
+    links: [{ label: 'View certificate', href: '/media/Es&IOTDesign.jpg', sample: true }],
   },
-  { name: 'Youth Leadership & Wellbeing Program', provider: 'Art of Living Myanmar', year: '2023', links: [{ label: 'View certificate', href: '/media/Embedded System & IOT Design.jpg', sample: true }] },
+  { name: 'Youth Leadership & Wellbeing Program', provider: 'Art of Living Myanmar', year: '2023', links: [{ label: 'View certificate', href: '/media/ydtp.jpg', sample: true }] },
 ]
 
 export const EDUCATION_HEADING = 'Education & certifications'
