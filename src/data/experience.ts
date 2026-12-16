@@ -31,7 +31,7 @@ export const EXPERIENCE: Station[] = [
     period: '2024',
     year: '2024',
     mode: 'Remote',
-    links: [{ label: 'View research & writing', href: '/media/Standfirst-volunteer.pdf', sample: true }],
+    links: [{ label: 'View research & writing', href: '/media/Standfirst_volunteer.pdf', sample: true }],
     bullets: [
       'Produced 10+ research reports and business materials using structured multi-source research',
       'Communicated research findings through clear, audience-focused content',
@@ -55,7 +55,7 @@ export const EXPERIENCE: Station[] = [
     period: '2024',
     year: '2024',
     mode: 'In-person',
-    links: [{ label: 'View campaign evidence', href: '/media/Go Green Volunteer.jpg', sample: true }],
+    links: [{ label: 'View campaign evidence', href: '/media/Gogreen-volunteer.jpg', sample: true }],
     bullets: [
       'Coordinated 3 community environmental campaigns reaching 50+ student participants, handling logistics, stakeholder comms, and on-ground execution in a cross-functional team',
     ],

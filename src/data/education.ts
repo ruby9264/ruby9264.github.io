@@ -29,7 +29,7 @@ export const EDUCATION: EducationSlot[] = [
     subtitle: 'Computing with Business Management',
     institution: 'NMA College, Faculty of Information Technology',
     dates: '2024 – 2025',
-    links: [{ label: 'View diploma', href: '/media/ncc-diploma.pdf', sample: true }],
+    links: [{ label: 'View diploma', href: '/media/ncc_lvl5_bit.pdf', sample: true }],
   },
   {
     slot: 'SAVE FILE 03',
