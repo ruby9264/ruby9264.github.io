@@ -72,7 +72,7 @@ Case studies support `problem`, `research`, `analysis`, `solution`, `deliverable
 
 ## Downloadable CV
 
-`public/R-Ruby-CV-2026.pdf` is the updated, two-page multidisciplinary CV. It follows Ruby’s supplied CV text and includes ExpressTics. Replace the PDF directly, or edit `scripts/generate-cv.py` and regenerate it:
+`public/Ruby-CV-2026.pdf` is the current downloadable CV. Replace this PDF directly to publish a new version. Alternatively, edit `scripts/generate-cv.py` and regenerate it from the CV content in that script; this overwrites the existing PDF:
 
 ```sh
 python -m pip install reportlab

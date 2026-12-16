@@ -11,7 +11,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, KeepTogether
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'public' / 'R-Ruby-CV-2026.pdf'
+OUT = ROOT / 'public' / 'Ruby-CV-2026.pdf'
 NAVY = colors.HexColor('#234151')
 GREEN = colors.HexColor('#2f6b5e')
 styles = getSampleStyleSheet()
