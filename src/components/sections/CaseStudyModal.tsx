@@ -49,6 +49,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
     panelRef.current?.querySelector<HTMLElement>('button, a[href]')?.focus()
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('dialog[data-evidence-preview][open]')) return
       if (e.key === 'Escape') {
         e.stopPropagation()
         onClose()

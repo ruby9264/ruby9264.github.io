@@ -68,7 +68,7 @@ links: [
 
 Put local files in `public/media/`, then use `/media/filename.pdf` in the data. Shared Drive or other external links must allow visitors to view them. The link renderer supports HTTP(S) URLs and local public paths.
 
-Sample links are already populated for every education, training and experience entry using `/media/sample-evidence.svg`. Empty project destinations use Ruby's GitHub profile image as a temporary preview; existing live websites and Figma prototypes are retained. Each placeholder has `sample: true`, which adds a visible `(sample)` label. Media opens in a new tab only when the visitor clicks, with no embedded preview on the portfolio.
+Sample links are already populated for every education, training and experience entry using `/media/sample-evidence.svg`. Empty project destinations use Ruby's GitHub profile image as a temporary preview; existing live websites and Figma prototypes are retained. Each placeholder has `sample: true`, which adds a visible `(sample)` label. Clicking opens an accessible popup on the same page with a blurred background and Close button. Media loads only when opened. Images display directly; PDFs and other pages use an embedded viewer. Figma links use its embed viewer. For sites that block embedding, the popup offers a full-page link in the same tab. Escape closes the popup and focus returns to its trigger.
 
 To replace a sample, edit the entry's `href` in `src/data/education.ts`, `src/data/experience.ts` or `src/data/projects.ts`, then remove `sample: true` (or set it to `false`). For example:
 
