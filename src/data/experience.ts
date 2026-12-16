@@ -10,7 +10,7 @@ export type Station = {
   /** Short label for the timeline marker. */
   year: string
   bullets: string[]
-  links: EvidenceLink[]
+  links?: EvidenceLink[]
 }
 
 export const EXPERIENCE: Station[] = [

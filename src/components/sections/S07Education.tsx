@@ -93,7 +93,7 @@ function SaveSlot({ slot }: { slot: EducationSlot }) {
           <p className="mt-1 font-ui text-body text-[color:var(--ink-soft)]">{slot.subtitle}</p>
         ) : null}
         <p className="mt-3 text-[color:var(--ink-soft)]">{slot.institution}</p>
-        <p className="mt-1 text-small text-[color:var(--ink-mute)]">{slot.dates}</p>
+        {slot.dates ? <p className="mt-1 text-small text-[color:var(--ink-mute)]">{slot.dates}</p> : null}
         <EvidenceLinks links={slot.links} />
 
         {hasBar ? (

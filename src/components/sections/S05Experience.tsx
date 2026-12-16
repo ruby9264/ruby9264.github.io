@@ -60,7 +60,7 @@ function StationCard({ station, index }: { station: Station; index: number }) {
           </li>
         ))}
       </ul>
-      <EvidenceLinks links={station.links} />
+      <EvidenceLinks links={station.links ?? []} />
     </Panel>
   )
 }

@@ -34,10 +34,27 @@ export const EDUCATION: EducationSlot[] = [
   {
     slot: 'SAVE FILE 03',
     status: 'COMPLETE',
+    title: 'NCC Level 4 Diploma',
+    subtitle: 'Computing with Business Management',
+    institution: 'NMA College, Faculty of Information Technology',
+    dates: '2023 – 2024',
+    links: [{ label: 'View diploma', href: '' }],
+  },
+  {
+    slot: 'SAVE FILE 04',
+    status: 'COMPLETE',
     title: 'BA English',
     institution: 'East Yangon University',
     dates: '2022 – 2025',
     links: [{ label: 'View degree', href: '/media/r-eyu-ba-english.pdf', sample: true }],
+  },
+  {
+    slot: 'SAVE FILE 05',
+    status: 'COMPLETE',
+    title: 'BEHS Graduation',
+    institution: 'No. 2 BEHS, Botahtaung',
+    dates: '', // Add the graduation year here when available.
+    links: [{ label: 'View graduation evidence', href: '' }],
   },
 ]
 
