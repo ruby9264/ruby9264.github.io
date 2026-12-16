@@ -51,7 +51,7 @@ const RULES = {
   },
 } as const
 
-type Status = 'idle' | 'submitting' | 'success' | 'failed'
+type Status = 'idle' | 'submitting' | 'success' | 'failed' | 'draft'
 
 
 export function S10Contact() {
@@ -85,6 +85,13 @@ export function S10Contact() {
 
   const onValid = async (values: FormValues) => {
     if (inFlight.current) return
+    if (!CONTACT_ENDPOINT) {
+      const subject = values.subject || 'Hello from Moon Station'
+      const body = `${values.message}\n\nFrom: ${values.name}\nReply to: ${values.email}`
+      window.location.href = `mailto:${emailAddress()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      setStatus('draft')
+      return
+    }
     inFlight.current = true
     setStatus('submitting')
     try {
@@ -186,7 +193,8 @@ export function S10Contact() {
                 onSubmit={handleSubmit(onValid, onInvalid)}
                 className="flex flex-col gap-6"
               >
-                {!CONTACT_ENDPOINT ? <p role="status" className="text-small text-[color:var(--ink-soft)]">{CONTACT.unavailable}</p> : null}
+                {!CONTACT_ENDPOINT ? <p className="text-small text-[color:var(--ink-soft)]">{CONTACT.unavailable}</p> : null}
+                {status === 'draft' ? <p role="status" className="border-2 border-[color:var(--line)] p-4 text-small text-[color:var(--ink-soft)]">{CONTACT.draftNotice}</p> : null}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="contact-website">Leave this field empty</label>
                   <input id="contact-website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
@@ -244,16 +252,15 @@ export function S10Contact() {
                 />
 
                 <div>
-                  <p className="mb-4 text-small text-[color:var(--ink-mute)]">{CONTACT.privacy}</p>
+                  <p className="mb-4 text-small text-[color:var(--ink-mute)]">{CONTACT_ENDPOINT ? CONTACT.privacy : CONTACT.directPrivacy}</p>
                   <PixelButton
                     type="submit"
                     tone="accent"
                     loading={busy}
-                    disabled={!CONTACT_ENDPOINT}
                     loadingLabel={CONTACT.submitting}
                     fullWidth
                   >
-                    {status === 'failed' ? CONTACT.retry : CONTACT.submit}
+                    {!CONTACT_ENDPOINT ? CONTACT.fallbackSubmit : status === 'failed' ? CONTACT.retry : CONTACT.submit}
                   </PixelButton>
                 </div>
               </form>

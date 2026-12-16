@@ -61,7 +61,7 @@ Local API requests send real email when a real key is supplied. Use `npm run tes
 
 | Symptom | Check |
 | --- | --- |
-| Form says it is being connected | Set the public endpoint variable and rebuild Pages. |
+| Form offers “Open email app” | Direct delivery is not configured. Set the public endpoint variable and rebuild Pages; visitors can send the prepared draft in their own email app meanwhile. |
 | Submission returns 403 | Add the exact frontend origin to `ALLOWED_ORIGINS`, then redeploy the Worker. |
 | Submission returns 429 | Wait one minute; the per-IP rate limit was reached. |
 | Submission returns 502 | Check Resend credentials, sender verification, account recipient restrictions and quotas. |

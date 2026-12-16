@@ -85,7 +85,7 @@ The CV is a public download. The incomplete phone number supplied in the source 
 
 The form posts to a separate Cloudflare Worker, which sends email through Resend to `rubytitanx@gmail.com`. Replying to that email addresses the visitor. API keys stay on the backend; visitors cannot choose the recipient. Validation, body limits, a honeypot, a minimum fill time and per-IP rate limiting help control abuse. Retry keys prevent duplicate provider sends for the same submission.
 
-**Email setup is required before the form can send.** GitHub Pages hosts static files and cannot run the Worker. Until `VITE_CONTACT_ENDPOINT` is configured, the site displays direct email contact and disables form submission. Success appears only after the backend receives an email-service confirmation; this is not an inbox delivery receipt.
+**Email setup is required for direct form delivery.** GitHub Pages hosts static files and cannot run the Worker. Until `VITE_CONTACT_ENDPOINT` is configured, the form offers an **Open email app** action that prepares a draft from the entered details. The visitor must send that draft in their email app; the website does not claim it was sent. With the endpoint configured, success appears only after the backend receives an email-service confirmation; this is not an inbox delivery receipt.
 
 See [deployment instructions](docs/DEPLOY.md) for creating the Worker, setting the Resend secret and connecting the frontend. No production email credentials are included.
 
