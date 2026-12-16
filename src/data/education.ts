@@ -20,7 +20,7 @@ export const EDUCATION: EducationSlot[] = [
     title: 'BSc (Hons) Business Computing & Information Systems',
     institution: 'Strategy First College — University of Lancashire',
     dates: '2026 · Final year · expected early 2027',
-    links: [{ label: 'View academic evidence', href: '/media/sample-evidence.svg', sample: true }],
+    links: [{ label: 'View', href: '/media/sample-evidence.svg', sample: true }],
   },
   {
     slot: 'SAVE FILE 02',
@@ -28,8 +28,8 @@ export const EDUCATION: EducationSlot[] = [
     title: 'NCC Level 5 Advanced Diploma',
     subtitle: 'Computing with Business Management',
     institution: 'NMA College, Faculty of Information Technology',
-    dates: '2023 – 2025',
-    links: [{ label: 'View diploma', href: '/media/sample-evidence.svg', sample: true }],
+    dates: '2024 – 2025',
+    links: [{ label: 'View diploma', href: '/media/ncc-diploma.pdf', sample: true }],
   },
   {
     slot: 'SAVE FILE 03',
@@ -37,7 +37,7 @@ export const EDUCATION: EducationSlot[] = [
     title: 'BA English',
     institution: 'East Yangon University',
     dates: '2022 – 2025',
-    links: [{ label: 'View degree', href: '/media/sample-evidence.svg', sample: true }],
+    links: [{ label: 'View degree', href: '/media/r-eyu-ba-english.pdf', sample: true }],
   },
 ]
 
