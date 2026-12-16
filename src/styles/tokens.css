@@ -1,0 +1,269 @@
+/* ============================================================
+   tokens.css — §2.2 colour, §2.3 type, §2.4 space
+
+   THE PALETTE. One set of colours, used two ways.
+
+     NIGHT  --bg-primary        #234151  deep teal blue
+            --accent-gold       #F2B84B  warm amber gold
+            --accent-secondary  #88BDB1  sage mint green
+            --text-primary      #FFF2D4  creamy soft yellow
+
+     DAY    the same four, inverted: the cream becomes the ground and
+            the deep teal becomes the ink, and the two accents drop to
+            the weights that carry on a light ground.
+
+            --bg-primary        #FFF2D4  creamy soft yellow
+            --accent-gold       #906310  deep amber
+            --accent-secondary  #2F6B5E  deep sage
+            --text-primary      #234151  deep teal blue
+
+   An inversion cannot be literal and stay legible. #F2B84B is a light
+   colour: on cream it measures 1.6:1 and is unreadable as anything.
+   What inverts is the ROLE — light-on-dark becomes dark-on-light — so
+   each accent is restated at the weight its new ground needs, keeping
+   its hue. Every value here carries its measured contrast, and the
+   /styleguide table re-measures the lot from the live DOM, so a number
+   that stops being true fails the table.
+   ============================================================ */
+
+:root {
+  /* ============================================================
+     THE TWO MOODS, theme-independent.
+
+     S00's airlock shows both at the same instant, so it cannot read
+     the theme-mapped tokens below — while the gate is open there is no
+     single answer to "what is --bg". These names always mean the same
+     colour whichever theme is active.
+     ============================================================ */
+
+  /* ---- DAY: ink on paper ---- */
+  --day-bg: #fff2d4; /* creamy soft yellow — bg-primary */
+  --day-gold: #906310; /* deep amber — accent-gold */
+  --day-sec: #2f6b5e; /* deep sage — accent-secondary */
+  --day-text: #234151; /* deep teal blue — text-primary */
+  /* Derived steps: +45% white / -6% black off --day-bg, and the two ink
+     steps are --day-text mixed 18% and 22% back toward it. */
+  --day-raised: #fff8e7;
+  --day-sunken: #f0e3c7;
+  --day-soft: #4b6169;
+  --day-mute: #53686e;
+  --day-shadow: #234151; /* the ink itself — a hard shadow on paper */
+
+  /* ---- NIGHT: the deep teal side ---- */
+  --night-bg: #234151; /* deep teal blue — bg-primary */
+  --night-gold: #f2b84b; /* warm amber gold — accent-gold */
+  --night-sec: #88bdb1; /* sage mint green — accent-secondary */
+  --night-text: #fff2d4; /* creamy soft yellow — text-primary */
+  --night-raised: #304c5b;
+  --night-sunken: #182c37;
+  --night-soft: #d7d2bc;
+  --night-mute: #c1c0af;
+  --night-shadow: #0e1c24;
+
+  /* ---- Semantic reds, one pair per mood ----
+     Two steps each: the 2px border colour (3:1 as a UI component) and
+     the message text (4.5:1). Night sits above its dark ground; day
+     sits below its light one. */
+  --day-error: #c24327; /* 4.58 / 4.81 / 3.92 on day bg / raised / sunken */
+  --day-error-ink: #b03a22; /* 5.44 / 5.71 / 4.66 */
+  --night-error: #ec7e69; /* 3.98 / 3.36 / 5.33 */
+  --night-error-ink: #f5a896; /* 5.61 / 4.73 / 7.51 */
+
+  /* ---- Type scale (§2.3) ---- */
+  --t-display: clamp(2.25rem, 7vw, 4.75rem); /* Silkscreen 700 — hero only */
+  --t-h1: clamp(1.875rem, 5vw, 3.25rem); /* Silkscreen 700 */
+  --t-h2: clamp(1.5rem, 3.5vw, 2.25rem); /* Silkscreen 400 */
+  --t-h3: clamp(1.25rem, 2.5vw, 1.5rem); /* Pixelify 700 */
+  --t-lead: clamp(1.0625rem, 1.6vw, 1.25rem); /* Plex Mono 400 */
+  --t-body: 1rem; /* Plex Mono 400 — 16px floor */
+  --t-small: 0.875rem; /* Plex Mono 400 — meta only */
+  --t-label: 0.8125rem; /* Pixelify 600, +0.08em tracking */
+
+  /* ---- Spacing (§2.4) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+  --sp-32: 128px;
+  --sp-40: 160px;
+
+  --container: 1200px;
+  --gutter-mobile: 20px;
+  --gutter-desk: 48px;
+
+  /* ---- Pixel unit (§2.1 rule 6) ---- */
+  --px: 4px;
+
+  /* ---- Border weight (§2.1 rule 3) ----
+     Every UI container — nav, card, field, button, modal — draws its
+     edge with this. One value, so "crisp 2px pixel border" is a fact
+     about the system rather than a habit each component has to keep. */
+  --border: 2px;
+}
+
+/* ============================================================
+   DAY MODE  ·  [data-theme='light']   ink on paper
+   ============================================================ */
+[data-theme='light'] {
+  /* The four spec names, live, under whichever mood is active. Anything
+     that wants "the accent gold" reads --accent-gold and gets the right
+     one without having to know which mood it is in. */
+  --bg-primary: var(--day-bg);
+  --accent-gold: var(--day-gold);
+  --accent-secondary: var(--day-sec);
+  --text-primary: var(--day-text);
+
+  /* ---- Surfaces. Raised lifts toward white, sunken settles toward the
+     paper's own shadow — the opposite direction to night, which is the
+     whole point of the inversion. ---- */
+  --bg: var(--day-bg);
+  --bg-raised: var(--day-raised); /* cards, panels, the nav bar */
+  --bg-sunken: var(--day-sunken); /* fields and wells */
+
+  /* ---- Ink. Measured on bg / raised / sunken. The binding surface is
+     --bg-sunken here: dark ink has least room on the darkest paper. ---- */
+  --ink: var(--day-text); /* 9.71 / 10.19 / 8.31 */
+  --ink-soft: var(--day-soft); /* 5.88 / 6.17 / 5.03 */
+  --ink-mute: var(--day-mute); /* 5.19 / 5.45 / 4.62 */
+  --ink-placeholder: var(--day-mute); /* alias, so the intent stays readable */
+
+  /* ---- Structure ----
+     Deep sage carries every border, divider and window-chrome bar:
+     5.58 / 5.86 / 4.78, all clear of the 3:1 UI floor. */
+  --line: var(--day-sec);
+  --on-line: var(--day-bg); /* 5.58 on the chrome bar */
+
+  /* ---- Fills ----
+     Sage is the standing button, amber the CTA. Both are dark fills
+     here and both take the cream as their foreground — the exact
+     mirror of night, where both are light fills over the teal. */
+  --brand: var(--day-sec);
+  --on-brand: var(--day-bg); /* 5.58 */
+  --accent: var(--day-gold);
+  --on-accent: var(--day-bg); /* 4.75 */
+
+  /* 4.75 / 4.99 / 4.26 — clear of 3:1 on every surface. */
+  --focus: var(--day-gold);
+
+  --shadow: var(--day-shadow);
+
+  /* ---- Semantic ---- */
+  --error: var(--day-error);
+  --error-ink: var(--day-error-ink);
+  --on-error: var(--day-bg);
+  --success: var(--day-sec);
+  --warn: var(--day-gold);
+
+  /* Knocked-back dither ink for disabled fills. A flat colour, not a
+     blend of two stops — the pattern stays hard-edged. The plain value
+     is the fallback for engines without color-mix(). */
+  --dither-mute: #c7bda6;
+  --dither-mute: color-mix(in srgb, var(--ink-mute) 32%, var(--bg-sunken));
+
+  /* ---- Pure highlight — on paper the highlight is the lightest step,
+     not the brightest ink. ---- */
+  --star: #fffbf0;
+
+  /* ---- MOCHI (§3) ---- Same rabbit, inverted: a cream suit and a deep
+     teal outline, so the silhouette reads down against the paper rather
+     than up out of the dark. */
+  --mochi-fur: var(--star);
+  --mochi-helmet: #b8d6ce;
+  --mochi-visor: var(--day-gold);
+  --mochi-suit: #4a7f96;
+  --mochi-dark: var(--day-text);
+  --mochi-patch: var(--day-sec);
+
+  /* §4.1 — teal outline / deep sage fill */
+  --cursor-outline: var(--day-text);
+  --cursor-fill: var(--day-sec);
+
+  /* ---- LOTUS FIELD ---- The night flower turned inside out: petals
+     that were cream on teal are teal on cream, and the core that was a
+     deeper gold than its petals is now a brighter one. */
+  --lotus-petal: var(--day-text);
+  --lotus-petal-deep: var(--day-gold);
+  --lotus-core: #d9982f;
+  --lotus-pad: var(--day-sec);
+  --lotus-pad-dark: #1f4c42;
+  --lotus-spark: var(--day-gold);
+
+  --scheme: light;
+}
+
+/* ============================================================
+   NIGHT MODE  ·  [data-theme='dark']   the deep teal side
+   ============================================================ */
+[data-theme='dark'] {
+  --bg-primary: var(--night-bg);
+  --accent-gold: var(--night-gold);
+  --accent-secondary: var(--night-sec);
+  --text-primary: var(--night-text);
+
+  /* ---- Surfaces ---- */
+  --bg: var(--night-bg);
+  --bg-raised: var(--night-raised);
+  --bg-sunken: var(--night-sunken);
+
+  /* ---- Ink. The binding surface is --bg-raised: light ink has least
+     room on the lightest surface, the mirror of day. ---- */
+  --ink: var(--night-text); /* 9.71 / 8.18 / 13.00 */
+  --ink-soft: var(--night-soft); /* 7.11 / 5.99 / 9.51 */
+  --ink-mute: var(--night-mute); /* 5.87 / 4.95 / 7.86 */
+  --ink-placeholder: var(--night-mute);
+
+  /* ---- Structure ---- Sage mint: 5.12 / 4.31 / 6.85. ---- */
+  --line: var(--night-sec);
+  --on-line: var(--night-bg); /* 5.12 on the chrome bar */
+
+  /* ---- Fills ---- */
+  --brand: var(--night-sec);
+  --on-brand: var(--night-bg); /* 5.12 */
+  --accent: var(--night-gold);
+  --on-accent: var(--night-bg); /* 6.03 */
+
+  --focus: var(--night-gold); /* 6.03 / 5.08 / 8.07 */
+
+  --shadow: var(--night-shadow);
+
+  /* ---- Semantic ---- */
+  --error: var(--night-error);
+  --error-ink: var(--night-error-ink);
+  --on-error: var(--night-text);
+  --success: var(--night-sec);
+  --warn: var(--night-gold);
+
+  --dither-mute: #46545a;
+  --dither-mute: color-mix(in srgb, var(--ink-mute) 32%, var(--bg-sunken));
+
+  --star: #fffaf0;
+
+  /* ---- MOCHI (§3) ---- Teal pressure suit, gold visor, sage patch.
+     The suit lifts off --bg so the silhouette reads on a dark ground. */
+  --mochi-fur: var(--night-text);
+  --mochi-helmet: #bfddd6;
+  --mochi-visor: var(--night-gold);
+  --mochi-suit: #3e6a80;
+  --mochi-dark: var(--night-shadow);
+  --mochi-patch: var(--night-sec);
+
+  /* §4.1 — cream outline / sage fill */
+  --cursor-outline: var(--night-text);
+  --cursor-fill: var(--night-sec);
+
+  /* ---- LOTUS FIELD ---- Cream and amber petals on sage pads, with the
+     gold spark on bloom. */
+  --lotus-petal: var(--night-text);
+  --lotus-petal-deep: var(--night-gold);
+  --lotus-core: #d9982f;
+  --lotus-pad: var(--night-sec);
+  --lotus-pad-dark: #4e8a7e;
+  --lotus-spark: var(--night-gold);
+
+  --scheme: dark;
+}
