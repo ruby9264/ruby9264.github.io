@@ -25,7 +25,7 @@ export const HERO = {
   name: 'RUBY',
   role: 'Business Computing • Business Analysis • Digital Solutions',
   lead: 'Exploring the intersection of business, technology, research and human-centred design.',
-  description: 'Final-year Business Computing student interested in understanding complex problems, developing practical solutions and improving digital experiences.',
+  description: 'Final-year Business Computing honours student interested in understanding complex problems, developing practical solutions and improving digital experiences.',
   availability: 'Open to internship, junior and collaborative freelance project opportunities.',
   primaryCta: 'View my work',
   secondaryCta: 'Download CV',
