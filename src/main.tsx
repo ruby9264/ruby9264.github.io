@@ -13,7 +13,7 @@ import './styles/cursor.css'
 import './styles/lotus.css'
 import './styles/sections.css'
 import './styles/airlock.css'
-import './styles/scroll.css'
+import './styles/glass.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -36,6 +36,7 @@ export function S08Languages() {
                   className="min-w-[7ch] font-ui text-body font-semibold text-[color:var(--ink)]"
                 >
                   {language.name}
+                  {language.translation ? <span lang="en"> ({language.translation})</span> : null}
                 </span>
 
                 <StatBar

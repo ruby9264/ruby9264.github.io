@@ -1,7 +1,6 @@
 import type { EvidenceLink } from './links'
 
-export type EducationSlot = {
-  slot: string
+export type EducationEntry = {
   status: 'IN PROGRESS' | 'COMPLETE'
   title: string
   /** Optional second title line, e.g. the diploma's subject. */
@@ -9,52 +8,53 @@ export type EducationSlot = {
   institution: string
   dates: string
   links: EvidenceLink[]
-  /** 0-100. Only the in-progress slot carries a bar. */
-  progress?: number
 }
 
-export const EDUCATION: EducationSlot[] = [
+export const EDUCATION: EducationEntry[] = [
   {
-    slot: 'SAVE FILE 01',
     status: 'IN PROGRESS',
     title: 'BSc (Hons) Business Computing & Information Systems',
-    institution: 'Strategy First College — University of Lancashire',
+    institution: 'University of Lancashire — Strategy First International College',
     dates: '2026 · Final year · expected early 2027',
     links: [{ label: 'View', href: '/media/sample-evidence.svg', sample: true }],
   },
   {
-    slot: 'SAVE FILE 02',
+    status: 'IN PROGRESS',
+    title: 'Postgraduate Diploma in Computer Science (WEBTS)',
+    institution: 'Yangon University',
+    dates: '2026 – expected late 2027 / early 2028',
+    // Replace this sample with your diploma or enrolment evidence when available.
+    links: [{ label: 'View diploma', href: '/media/sample-evidence.svg', sample: true }],
+  },
+  {
     status: 'COMPLETE',
     title: 'NCC Level 5 Advanced Diploma',
     subtitle: 'Computing with Business Management',
     institution: 'NMA College, Faculty of Information Technology',
     dates: '2024 – 2025',
-    links: [{ label: 'View diploma', href: '/media/ncc_lvl5_bit.pdf', sample: true }],
+    links: [{ label: 'View diploma', href: '/media/ncc_lvl5_bit.pdf' }],
   },
   {
-    slot: 'SAVE FILE 03',
     status: 'COMPLETE',
     title: 'NCC Level 4 Diploma',
     subtitle: 'Computing with Business Management',
     institution: 'NMA College, Faculty of Information Technology',
     dates: '2023 – 2024',
-    links: [{ label: 'View diploma', href: '/media/ncc_lvl4_bit.pdf', sample: true }],
+    links: [{ label: 'View diploma', href: '/media/ncc_lvl4_bit.pdf' }],
   },
   {
-    slot: 'SAVE FILE 04',
     status: 'COMPLETE',
     title: 'BA English',
     institution: 'East Yangon University',
     dates: '2022 – 2025',
-    links: [{ label: 'View degree', href: '/media/r-eyu-ba-english.pdf', sample: true }],
+    links: [{ label: 'View degree', href: '/media/r-eyu-ba-english.pdf' }],
   },
   {
-    slot: 'SAVE FILE 05',
     status: 'COMPLETE',
     title: 'Basic Education Highschool Graduation',
     institution: 'No (2) BEHS, Botahtaung',
     dates: '2009 - 2020',
-    links: [{ label: 'View graduation', href: '/media/ruby-matriculation.pdf', sample: true }],
+    links: [{ label: 'View graduation', href: '/media/ruby-matriculation.pdf' }],
   },
 ]
 
@@ -72,30 +72,30 @@ export const CERTIFICATIONS: Certification[] = [
     name: 'AI-Powered Youth Entrepreneurship',
     provider: 'Strategy First International College',
     year: '2026',
-    links: [{ label: 'View certificate', href: '/media/AiBusinesscerti.jpg', sample: true }],
+    links: [{ label: 'View certificate', href: '/media/AiBusinesscerti.jpg' }],
   },
   {
     name: 'Essential Skills for Business Careers',
     provider: 'Strategy First International College',
     year: '2026',
-    links: [{ label: 'View certificate', href: '/media/CSR-certificate-Ruby.pdf', sample: true }],
+    links: [{ label: 'View certificate', href: '/media/CSR-certificate-Ruby.pdf' }],
   },
-  { name: 'International Trade Basic Course', provider: 'Trade Training Institute', year: '2026', links: [{ label: 'View certificate', href: '/media/TTI.jpg', sample: true }] },
+  { name: 'International Trade Basic Course', provider: 'Trade Training Institute', year: '2026', links: [{ label: 'View certificate', href: '/media/TTI.jpg' }] },
   {
     name: 'Power BI for Business Intelligence',
     provider: 'WaiLin',
     year: '2026',
-    links: [{ label: 'View certificate', href: '/media/RUBY_PowerBI.pdf', sample: true }],
+    links: [{ label: 'View certificate', href: '/media/RUBY_PowerBI.pdf' }],
   },
-  { name: 'Crash Course: AI & Machine Learning', provider: 'VIT Chennai, India', year: '2024', links: [{ label: 'View certificate', href: '/media/AI-ML-ruby.jpg', sample: true }] },
+  { name: 'Crash Course: AI & Machine Learning', provider: 'VIT Chennai, India', year: '2024', links: [{ label: 'View certificate', href: '/media/AI-ML-ruby.jpg' }] },
   {
     name: 'Crash Course: Embedded Systems & IoT Design',
     provider: 'VIT Chennai, India',
     year: '2024',
-    links: [{ label: 'View certificate', href: '/media/Es&IOTDesign.jpg', sample: true }],
+    links: [{ label: 'View certificate', href: '/media/Es&IOTDesign.jpg' }],
   },
-  { name: 'Youth Leadership & Wellbeing Program', provider: 'Art of Living Myanmar', year: '2023', links: [{ label: 'View certificate', href: '/media/ydtp.jpg', sample: true }] },
+  { name: 'Youth Leadership & Wellbeing Program', provider: 'Art of Living Myanmar', year: '2023', links: [{ label: 'View certificate', href: '/media/ydtp.jpg' }] },
 ]
 
-export const EDUCATION_HEADING = 'Education & certifications'
+export const EDUCATION_HEADING = 'Education'
 export const CERTIFICATIONS_HEADING = 'Selected training & certifications'

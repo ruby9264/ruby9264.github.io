@@ -4,7 +4,7 @@ import { Section } from '@/components/layout/Section'
 import { Panel } from '@/components/pixel/Panel'
 import { MochiSprite } from '@/components/mochi/MochiSprite'
 import { SKILL_ICONS } from '@/components/pixel/SkillIcons'
-import { SKILL_TABS, SKILLS_PANEL_TITLE } from '@/data/skills'
+import { SKILL_TABS, SKILLS_INTRO, SKILLS_PANEL_TITLE } from '@/data/skills'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 /**
@@ -44,6 +44,7 @@ export function S04Skills() {
 
   return (
     <Section id="skills" title="Skills">
+      <p className="mb-10 max-w-measure text-lead text-[color:var(--ink-soft)]">{SKILLS_INTRO}</p>
       <Panel variant="window" title={SKILLS_PANEL_TITLE}>
         {/* §S04: the strip scrolls rather than wrapping at 320px. */}
         <div
@@ -136,8 +137,18 @@ export function S04Skills() {
                           'active:translate-x-[2px] active:translate-y-[2px]',
                         )}
                       >
-                        <span aria-hidden="true" className="text-[color:var(--brand)]">
-                          <Icon />
+                        <span aria-hidden="true" className={cx('skill-icon', skill.logo && 'skill-icon--brand')}>
+                          {skill.logo ? (
+                            <img
+                              src={`${import.meta.env.BASE_URL}media/skills/${skill.logo}.svg`}
+                              alt=""
+                              width={28}
+                              height={28}
+                              loading="lazy"
+                              decoding="async"
+                              draggable={false}
+                            />
+                          ) : <Icon />}
                         </span>
                         <span className="font-ui text-small leading-tight text-[color:var(--ink)]">
                           {skill.name}

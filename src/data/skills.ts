@@ -1,14 +1,4 @@
-/**
- * §S04 — the inventory.
- *
- * Note on the fourth tab: §S04's diagram shows a LANGUAGES tab, but the prose
- * beneath it defines "Tab 4 — TOOLS" and says spoken languages get their own
- * section because "they deserve better than a chip". Following the prose.
- *
- * `icon` names a glyph in components/pixel/SkillIcons.tsx. The spec asks for a
- * custom 16px icon per slot; a distinct glyph for all 29 would be noise, so
- * skills share a glyph by kind — the label carries the meaning.
- */
+/** Named tools use local brand SVGs; general capabilities use category glyphs. */
 
 export type SkillIconName =
   | 'pen'
@@ -24,7 +14,7 @@ export type SkillIconName =
   | 'people'
   | 'box'
 
-export type Skill = { name: string; icon: SkillIconName }
+export type Skill = { name: string; icon: SkillIconName; logo?: string }
 export type SkillTab = { id: string; label: string; items: Skill[] }
 
 export const SKILL_TABS: SkillTab[] = [
@@ -49,15 +39,14 @@ export const SKILL_TABS: SkillTab[] = [
       { name: 'Workflow Organisation', icon: 'flow' },
       { name: 'Process Documentation', icon: 'doc' },
       { name: 'Stakeholder Communication', icon: 'people' },
-      { name: 'Campaign Coordination', icon: 'people' },
     ],
   },
   {
     id: 'design',
     label: 'Design',
     items: [
-      { name: 'Figma', icon: 'pen' },
-      { name: 'Canva', icon: 'pen' },
+      { name: 'Figma', icon: 'pen', logo: 'figma' },
+      { name: 'Canva', icon: 'pen', logo: 'canva' },
       { name: 'Wireframing', icon: 'frame' },
       { name: 'Prototyping', icon: 'frame' },
       { name: 'Design Systems', icon: 'grid' },
@@ -70,14 +59,14 @@ export const SKILL_TABS: SkillTab[] = [
     id: 'code',
     label: 'Code',
     items: [
-      { name: 'HTML', icon: 'code' },
-      { name: 'CSS', icon: 'code' },
-      { name: 'JavaScript', icon: 'code' },
+      { name: 'HTML', icon: 'code', logo: 'html-5' },
+      { name: 'CSS', icon: 'code', logo: 'css-3' },
+      { name: 'JavaScript', icon: 'code', logo: 'javascript' },
       { name: 'Responsive Web Design', icon: 'grid' },
-      { name: 'Python (basics)', icon: 'terminal' },
-      { name: 'Kotlin (basics)', icon: 'terminal' },
-      { name: 'MySQL', icon: 'database' },
-      { name: 'PHP (native)', icon: 'code' },
+      { name: 'Python (basics)', icon: 'terminal', logo: 'python' },
+      { name: 'Kotlin (basics)', icon: 'terminal', logo: 'kotlin-icon' },
+      { name: 'MySQL', icon: 'database', logo: 'mysql-icon' },
+      { name: 'PHP (native)', icon: 'code', logo: 'php' },
       { name: 'AI-Assisted Development', icon: 'terminal' },
     ],
   },
@@ -99,21 +88,22 @@ export const SKILL_TABS: SkillTab[] = [
     id: 'tools',
     label: 'Tools',
     items: [
-      { name: 'Microsoft Office', icon: 'box' },
-      { name: 'Google Workspace', icon: 'box' },
-      { name: 'MySQL Workbench', icon: 'database' },
-      { name: 'Draw.io / Diagramming', icon: 'flow' },
+      { name: 'Microsoft Office', icon: 'box', logo: 'microsoft-icon' },
+      { name: 'Google Workspace', icon: 'box', logo: 'google-icon' },
+      { name: 'MySQL Workbench', icon: 'database', logo: 'mysql-icon' },
+      { name: 'Draw.io / Diagramming', icon: 'flow', logo: 'diagramsdotnet' },
     ],
   },
   {
     id: 'analytics',
     label: 'Analytics · Learning',
     items: [
-      { name: 'Power BI Fundamentals', icon: 'chart' },
+      { name: 'Power BI Fundamentals', icon: 'chart', logo: 'microsoft-power-bi' },
       { name: 'Data Interpretation (developing)', icon: 'search' },
       { name: 'Data Visualisation (developing)', icon: 'chart' },
     ],
   },
 ]
 
-export const SKILLS_PANEL_TITLE = 'INVENTORY'
+export const SKILLS_INTRO = 'Skills applied across academic systems projects, research and client support. My focus is requirements, processes and practical project delivery; analytics remains a developing capability.'
+export const SKILLS_PANEL_TITLE = 'Skills & tools'

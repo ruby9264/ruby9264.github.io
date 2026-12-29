@@ -3,10 +3,10 @@
 export const PROFILE = {
   name: 'Ruby',
   mark: 'R',
-  role: 'Business Computing • Business Analysis • Digital Solutions',
+  role: 'Business & Systems Analysis • Project Management',
   wordmark: 'R // MOON STATION',
   location: 'Botahtaung, Yangon, Myanmar',
-  /** Split so no plain-text mailto ever reaches the markup (§S10). */
+  /** Shared public contact address. */
   email: { user: 'rubytitanx', domain: 'gmail.com' },
   /** §12 flagged the CV's URL as incomplete; Ruby supplied the full handle. */
   linkedin: 'https://linkedin.com/in/ruby-474067229',
@@ -14,20 +14,17 @@ export const PROFILE = {
   cv: `${import.meta.env.BASE_URL}Ruby-CV-2026.pdf`,
 } as const
 
-/** §S10 — assembled at click time, never rendered as a harvestable string. */
+/** Consistent address for visible labels and email actions. */
 export const emailAddress = () => `${PROFILE.email.user}@${PROFILE.email.domain}`
-export const emailObfuscated = () =>
-  `${PROFILE.email.user} [at] ${PROFILE.email.domain.replace('.', ' [dot] ')}`
 
 /** §S01 — "final copy, use verbatim". */
 export const HERO = {
   kicker: "HELLO, I'M",
   name: 'RUBY',
-  role: 'Business Computing • Business Analysis • Digital Solutions',
-  lead: 'Exploring the intersection of business, technology, research and human-centred design.',
-  description: 'Final-year Business Computing honours student interested in understanding complex problems, developing practical solutions and improving digital experiences.',
-  availability: 'Open to internship, junior and collaborative freelance project opportunities.',
-  primaryCta: 'View my work',
+  role: 'Business & Systems Analysis • Project Management',
+  lead: 'Connecting business needs, information systems and practical digital solutions.',
+  availability: 'Open to internships, junior analyst roles, project support and collaborative projects.',
+  primaryCta: 'View project work',
   secondaryCta: 'Download CV',
   /** §S01 edge case: the button is disabled with this tooltip if the PDF is absent. */
   cvMissingHint: 'CV update in progress',

@@ -9,7 +9,7 @@ import { PixelTextarea } from '@/components/pixel/PixelTextarea'
 import { PixelSelect } from '@/components/pixel/PixelSelect'
 import { BreakRoomScene } from './BreakRoomScene'
 import { CONTACT, ERRORS, FIELDS, SUBJECT_OPTIONS } from '@/data/contact'
-import { PROFILE, emailAddress, emailObfuscated } from '@/data/profile'
+import { PROFILE, emailAddress } from '@/data/profile'
 import { CV_AVAILABLE } from '@/data/site'
 import { setMochiMood } from '@/components/mochi/mochiMood'
 import { IconContact, IconDoc, IconGitHub, IconLinkedIn, IconPin } from '@/components/pixel/NavIcons'
@@ -294,7 +294,7 @@ function SuccessPanel({ onAgain }: { onAgain: () => void }) {
   )
 }
 
-/** §S10: never render a harvestable mailto — assemble it at click time. */
+/** Public email address and email-app shortcut. */
 function EmailLink() {
   return (
     <a
@@ -308,7 +308,7 @@ function EmailLink() {
       {/* Decorative: the link text already says what this is. */}
       <IconContact className="flex-none text-[color:var(--brand)]" />
       <span aria-hidden="true" className="underline">
-        {emailObfuscated()}
+        {emailAddress()}
       </span>
       <span className="sr-only">Email Ruby</span>
     </a>

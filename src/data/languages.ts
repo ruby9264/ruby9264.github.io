@@ -8,6 +8,7 @@
 
 export type Language = {
   name: string
+  translation?: string
   /** BCP-47 tag for the name itself, where it isn't English (§9). */
   lang?: string
   /** 0-10, matching the ten segments. */
@@ -21,7 +22,7 @@ export const LANGUAGES: Language[] = [
   { name: 'English', value: 8, level: 'B2 / C1', srLabel: 'English proficiency: B2 to C1' },
   { name: 'Hindi', value: 6, level: 'INTERMEDIATE', srLabel: 'Hindi proficiency: intermediate' },
   { name: '日本語', lang: 'ja', value: 5, level: 'JLPT N4', srLabel: 'Japanese proficiency: JLPT N4' },
-  { name: '中文', lang: 'zh', value: 4, level: 'HSK 3', srLabel: 'Mandarin Chinese proficiency: HSK 3' },
+  { name: '中文', translation: 'Mandarin', lang: 'zh', value: 4, level: 'HSK 3', srLabel: 'Mandarin Chinese proficiency: HSK 3' },
 ]
 
 export const LANGUAGES_PANEL_TITLE = 'LANGUAGE STATS'

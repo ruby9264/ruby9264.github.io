@@ -8,7 +8,6 @@ import { S07Education } from '@/components/sections/S07Education'
 import { S08Languages } from '@/components/sections/S08Languages'
 import { S09Exploring } from '@/components/sections/S09Exploring'
 import { S10Contact } from '@/components/sections/S10Contact'
-import { AreasOfInterest } from '@/components/sections/AreasOfInterest'
 
 /**
  * Section order follows §6: S01 hero, S02 ticker, S03 about, S04 skills,
@@ -21,7 +20,6 @@ export function Home() {
       <S01Hero />
       <S02Ticker />
       <S03About />
-      <AreasOfInterest />
       <S04Skills />
       <S05Experience />
       <S06Work />

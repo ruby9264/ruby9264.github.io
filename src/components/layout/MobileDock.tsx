@@ -27,7 +27,7 @@ export function MobileDock({ activeId }: { activeId: string | null }) {
           const Icon = NAV_ICONS[item.id]
           const current = activeId === item.id
           return (
-            <li key={item.id} className="flex-1">
+            <li key={item.id} className="min-w-0 flex-1">
               <a
                 href={`#${item.id}`}
                 aria-current={current ? 'true' : undefined}
@@ -54,7 +54,7 @@ export function MobileDock({ activeId }: { activeId: string | null }) {
                   )}
                 />
                 {Icon ? <Icon /> : null}
-                <span className="font-ui text-[10px] uppercase leading-none tracking-[0.06em]">
+                <span className="text-center font-ui text-[10px] uppercase leading-tight tracking-[0.02em]">
                   {item.label}
                 </span>
               </a>

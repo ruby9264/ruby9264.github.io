@@ -1,8 +1,8 @@
 # R // Moon Station
 
-[Ruby’s portfolio](https://ruby9264.github.io/) brings together Business Computing, business analysis, research and digital solutions. It keeps the pixel-art Moon Station identity, with day/night themes, the MOCHI companion, keyboard navigation and reduced-motion settings.
+[Ruby’s portfolio](https://ruby9264.github.io/) brings together Business Computing, business analysis, research and digital solutions. Its glass interface uses rounded translucent surfaces, soft shadows and smooth typography in the original cream, teal, sage and amber palette. Moon Station artwork, day/night themes, the MOCHI companion, keyboard navigation and reduced-motion settings are retained.
 
-The portfolio covers five connected interests: business analysis, project management, strategy, data analytics and UI/UX. Project work and experience show existing capabilities; the learning sections identify developing interests. [ExpressTics](https://expresstics.wasmer.app/) is the featured final-year ISP.
+The main career direction is business and systems analysis and project management, with data analysis and functional consulting identified as developing pathways. “Beyond my core focus” covers UI/UX and international ICT/business education interests. Project work and experience show existing capabilities; [ExpressTics](https://expresstics.wasmer.app/) is the featured final-year ISP. The project deck supports horizontal swipes, mouse dragging, arrow keys and buttons while allowing vertical page scrolling.
 
 ## Run locally
 
@@ -25,7 +25,9 @@ npm run dev
 
 ## Code and structure
 
-The frontend uses React 18, TypeScript and Vite. Tailwind and CSS custom properties define the pixel UI and themes. GSAP and Lenis support motion, with simpler layouts when reduced motion is enabled. React Hook Form handles accessible form validation.
+The frontend uses React 18, TypeScript and Vite. Tailwind and CSS custom properties define the UI and themes; `src/styles/glass.css` provides the current glass treatment over the existing component styles. `useScrollReveal.ts` uses GSAP ScrollTrigger for smooth section reveals, with Lenis for smooth scrolling. The hero's `Stardust.tsx` canvas responds to pointer movement and taps, scales its particle count to the viewport, and pauses off screen or in background tabs. Reduced motion disables scroll reveals and keeps the dust static. React Hook Form handles accessible form validation.
+
+Action buttons use a frosted face, expanding glow backplates and a diagonal hover reflection, adapted from the [FreeFrontend glowing glass button reference](https://freefrontend.com/code/2026-09-16-glowing-neon-glassmorphism-buttons-in-css/). The shared `PixelButton` component keeps the site's amber, sage and teal colours and supports keyboard focus, touch, disabled/loading states and reduced motion. Its `.pxbtn` styles live in `src/styles/glass.css`.
 
 ```text
 src/
@@ -52,7 +54,7 @@ docs/DEPLOY.md             Frontend and email deployment instructions
 Most content is in `src/data/`:
 
 - `profile.ts`: hero, contact details, social links and CV path.
-- `interests.ts`, `skills.ts`, `exploring.ts`: areas of interest, current skills and learning.
+- `skills.ts`, `exploring.ts`: current skills, tool logos and related design/education interests. Edit the `links` in `exploring.ts` to replace the teaching portfolio samples with your PDFs; the UI/UX card links to Behance.
 - `projects.ts`: project cards, case-study text, live sites, code, reports and media.
 - `education.ts`: degrees, diplomas, training and certificates.
 - `experience.ts`, `languages.ts`: work history and language levels.
@@ -68,7 +70,7 @@ links: [
 
 Put local files in `public/media/`, then use `/media/filename.pdf` in the data. Shared Drive or other external links must allow visitors to view them. The link renderer supports HTTP(S) URLs and local public paths.
 
-Sample links are already populated for every education, training and experience entry using `/media/sample-evidence.svg`. Empty project destinations use Ruby's GitHub profile image as a temporary preview; existing live websites and Figma prototypes are retained. Each placeholder has `sample: true`, which adds a visible `(sample)` label. Clicking opens an accessible popup on the same page with a blurred background and Close button. Media loads only when opened. Images display directly; PDFs and other pages use an embedded viewer. Figma links use its embed viewer. For sites that block embedding, the popup offers a full-page link in the same tab. Escape closes the popup and focus returns to its trigger.
+Education, training and experience entries link to local evidence in `public/media/` where available. Remaining placeholders, including the WEBTS diploma link, use `/media/sample-evidence.svg`; an empty `href` hides a link until its evidence is ready. Empty project destinations use Ruby's GitHub profile image as a temporary preview; existing live websites and Figma prototypes are retained. Each placeholder has `sample: true`, which adds a visible `(sample)` label. Clicking opens an accessible popup on the same page with a blurred background and Close button. Media loads only when opened. Images display directly; PDFs and other pages use an embedded viewer. Figma links use its embed viewer. For sites that block embedding, the popup offers a full-page link in the same tab. Escape closes the popup and focus returns to its trigger.
 
 To replace a sample, edit the entry's `href` in `src/data/education.ts`, `src/data/experience.ts` or `src/data/projects.ts`, then remove `sample: true` (or set it to `false`). For example:
 
@@ -77,6 +79,12 @@ To replace a sample, edit the entry's `href` in `src/data/education.ts`, `src/da
 ```
 
 Case studies support `problem`, `research`, `analysis`, `solution`, `deliverables`, `evaluation` and `lessons`, in that order. Empty sections stay hidden. Add your own evaluation results and reflections when ready; the site does not invent outcomes. No unbuilt telecommunications study is listed as completed work.
+
+## Artwork and tool logos
+
+Project covers in `public/media/projects/` are original concept illustrations generated for this portfolio with OpenAI image generation and optimised as WebP. They represent each project's subject rather than screenshots of its actual interface. Change `cover` and `coverAlt` in `src/data/projects.ts` to replace them. Covers preserve a 16:9 layout, load lazily and allow touch dragging on the cards.
+
+Tool SVGs are stored locally in `public/media/skills/`, so no external icon service is required at runtime. Most come from [SVG Logos through Iconify](https://github.com/iconify/icon-sets/blob/master/json/logos.json) (CC0); the Canva mark comes from [Devicon](https://github.com/devicons/devicon) (MIT, notice included beside the asset), and the diagrams.net mark from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). Microsoft Office and Google Workspace use their parent-company marks. Brand names and marks identify the tools; general capabilities retain category glyphs.
 
 ## Downloadable CV
 

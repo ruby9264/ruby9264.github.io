@@ -13,7 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', section: 'S01' },
   { id: 'about', label: 'About', section: 'S03' },
   { id: 'skills', label: 'Skills', section: 'S04' },
-  { id: 'work', label: 'Work', section: 'S06' },
+  { id: 'work', label: 'Project work', section: 'S06' },
   { id: 'contact', label: 'Contact', section: 'S10' },
 ]
 

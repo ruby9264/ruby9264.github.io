@@ -80,9 +80,11 @@ export function PixelButton(props: PixelButtonProps) {
   } = props as CommonProps & { className?: string; href?: string } & Record<string, unknown>
 
   const body = (
-    <Body loading={loading} loadingLabel={loadingLabel} icon={icon}>
-      {children}
-    </Body>
+    <span className="pxbtn__surface">
+      <Body loading={loading} loadingLabel={loadingLabel} icon={icon}>
+        {children}
+      </Body>
+    </span>
   )
 
   if (typeof (props as LinkProps).href === 'string') {

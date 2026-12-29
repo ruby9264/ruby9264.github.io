@@ -143,7 +143,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
           <div className="mt-12 border-t-2 border-[color:var(--line)] pt-8">
             <PixelButton tone="brand" onClick={onClose}>
-              Back to work
+              Back to project work
             </PixelButton>
           </div>
         </Panel>

@@ -2,19 +2,12 @@
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
-    // §2.1 rule 1 — border-radius: 0 everywhere. Overriding (not extending) the
-    // scale makes a rounded corner impossible to write by accident.
-    borderRadius: { DEFAULT: '0', none: '0' },
-    // §2.1 rule 2 — hard shadows only. No blur radius exists in the scale.
+    borderRadius: { DEFAULT: '16px', none: '0', sm: '8px', lg: '24px', xl: '32px', full: '9999px' },
     boxShadow: {
-      none: 'none',
-      pixel: '4px 4px 0 var(--shadow)',
-      'pixel-lg': '6px 6px 0 var(--shadow)',
-      'pixel-sm': '2px 2px 0 var(--shadow)',
-      'pixel-flat': '0 0 0 var(--shadow)',
+      none: 'none', pixel: 'var(--soft-shadow)', 'pixel-lg': 'var(--soft-shadow)',
+      'pixel-sm': '0 4px 16px color-mix(in srgb, var(--shadow) 8%, transparent)', 'pixel-flat': 'none',
     },
-    // §2.1 rule 3 — 2px borders. 1px is not in the scale.
-    borderWidth: { 0: '0', 2: '2px', 4: '4px' },
+    borderWidth: { DEFAULT: '1px', 0: '0', 1: '1px', 2: '2px', 4: '4px' },
     screens: {
       sm: '480px',
       md: '768px',
@@ -65,9 +58,9 @@ export default {
         warn: 'var(--warn)',
       },
       fontFamily: {
-        display: ['Silkscreen', 'ui-monospace', 'monospace'],
-        ui: ['"Pixelify Sans"', 'ui-monospace', 'monospace'],
-        body: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Manrope"', '"Segoe UI"', 'sans-serif'],
+        ui: ['"Manrope"', '"Segoe UI"', 'sans-serif'],
+        body: ['"Manrope"', '"Segoe UI"', 'sans-serif'],
       },
       fontSize: {
         display: ['var(--t-display)', { lineHeight: '1.05' }],
@@ -86,8 +79,8 @@ export default {
       },
       maxWidth: { container: '1200px', measure: '62ch' },
       transitionTimingFunction: {
-        'steps-4': 'steps(4)',
-        'steps-8': 'steps(8)',
+        'steps-4': 'cubic-bezier(.2,.7,.2,1)',
+        'steps-8': 'cubic-bezier(.2,.7,.2,1)',
       },
     },
   },

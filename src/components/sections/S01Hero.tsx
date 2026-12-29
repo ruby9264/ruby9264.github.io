@@ -4,21 +4,12 @@ import { Container } from '@/components/layout/Container'
 import { PixelButton } from '@/components/pixel/PixelButton'
 import { GlyphChevronDown } from '@/components/pixel/PixelGlyph'
 import { IconDoc } from '@/components/pixel/NavIcons'
-import { MochiSprite } from '@/components/mochi/MochiSprite'
-import { Starfield } from './Starfield'
-import { StationScene } from './StationScene'
+import { Stardust } from './Stardust'
 import { HERO, PROFILE } from '@/data/profile'
 import { CV_AVAILABLE } from '@/data/site'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { scrollToId } from '@/hooks/useLenis'
 
-/**
- * §S01 — asymmetric hero. Text left (cols 1-6), MOCHI and the station right
- * (cols 7-12), left-aligned throughout. Explicitly not centred.
- *
- * The load sequence runs once and then stops; after it the only motion is the
- * starfield drift and MOCHI's breathing, both killed by reduced motion.
- */
 export function S01Hero() {
   const reducedMotion = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
@@ -37,19 +28,26 @@ export function S01Hero() {
       aria-labelledby="home-title"
       className="sda-none relative flex min-h-[100dvh] items-center overflow-hidden pt-24 pb-16"
     >
-      <Starfield />
+      <Stardust />
 
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* ---- MOCHI + station.
-               On mobile this comes first (§S01: "MOCHI above, text below"),
-               so it is ordered before the text and moved right at lg. ---- */}
-          <div className="order-1 lg:order-2 lg:col-span-6">
-            <SceneBlock reducedMotion={reducedMotion} />
+          {/* Portrait follows the introduction on mobile and sits alongside it on desktop. */}
+          <div className="hero-visual order-1 lg:order-2 lg:col-span-6">
+            <figure className="hero-portrait">
+              <img
+                src={`${import.meta.env.BASE_URL}media/ruby-anime-portrait-square.webp`}
+                alt="Illustrated portrait of Ruby against a painterly teal and sage background with subtle gold stardust"
+                width={1254}
+                height={1254}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </figure>
           </div>
 
           {/* ---- text ---- */}
-          <div className="order-2 lg:order-1 lg:col-span-6">
+          <div className="hero-copy order-2 lg:order-1 lg:col-span-6">
             <p className={cx('hud text-[color:var(--ink-mute)]', !reducedMotion && 'hero-step')}>
               {HERO.kicker}
             </p>
@@ -99,7 +97,6 @@ export function S01Hero() {
               {HERO.lead}
             </p>
 
-            <p className="mt-4 max-w-measure text-[color:var(--ink-soft)]">{HERO.description}</p>
             <p className="mt-6 border-l-4 border-[color:var(--brand)] pl-4 font-ui text-small font-semibold text-[color:var(--ink)]">{HERO.availability}</p>
 
             <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
@@ -151,25 +148,5 @@ export function S01Hero() {
         </div>
       </Container>
     </section>
-  )
-}
-
-function SceneBlock({ reducedMotion }: { reducedMotion: boolean }) {
-  return (
-    <div className="relative flex items-end justify-center gap-4 lg:justify-end">
-      {/* §S01 edge case: on a landscape phone the station scene is dropped
-          and MOCHI stays inline at 80px. */}
-      <StationScene
-        className={cx(
-          'h-auto w-[min(360px,70vw)] max-lg:w-[min(280px,60vw)]',
-          'hide-on-short-landscape',
-          !reducedMotion && 'hero-station',
-        )}
-      />
-      <div className={cx('flex-none', !reducedMotion && 'hero-mochi')}>
-        <MochiSprite size={96} className="lg:hidden" />
-        <MochiSprite size={128} className="hidden lg:block" />
-      </div>
-    </div>
   )
 }

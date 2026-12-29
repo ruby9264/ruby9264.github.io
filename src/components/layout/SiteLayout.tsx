@@ -12,6 +12,7 @@ import { storedTheme } from '@/hooks/useSettings'
 import { NAV_IDS } from '@/data/nav'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
 import { useLenis, scrollToId } from '@/hooks/useLenis'
+import { useScrollReveal } from '@/hooks/useScrollReveal'
 
 type SiteLayoutProps = {
   children: ReactNode
@@ -47,6 +48,7 @@ export function SiteLayout({
     () => gate && storedTheme() === null && !window.location.hash,
   )
   useLenis()
+  useScrollReveal(gateOpen)
   const activeId = useScrollSpy(NAV_IDS)
 
   // §S00 edge case: a deep link like /#work must land on that section. The

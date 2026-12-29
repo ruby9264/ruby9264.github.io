@@ -4,7 +4,7 @@ export const ABOUT = {
   body: [
     'I’m Ruby, a final-year Business Computing & Information Systems student in Yangon. I bridge business requirements, research, technology and digital product development.',
     'My experience spans requirements gathering, stakeholder analysis, UX research, process documentation and web development. I enjoy turning a complex problem into something people can understand, use and build on.',
-    'I’m interested in business analysis, project management, strategy, data analytics and UI/UX. My analytics skills are still developing, supported by Power BI training and self-directed learning. Outside project work, I tutor, research and help people organise their workflows.',
+    'My career direction is business and systems analysis and project management, with developing interests in data analysis and functional consulting. I’m building my analytics skills through Power BI training and self-directed learning. Alongside this focus, I tutor and explore UI/UX and ICT education.',
   ],
 } as const
 

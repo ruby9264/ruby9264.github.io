@@ -4,7 +4,7 @@ import { FooterScene } from '@/components/sections/FooterScene'
 import { IconContact, IconDoc, IconGitHub, IconLinkedIn, IconPin } from '@/components/pixel/NavIcons'
 import { ThemeSwitch } from '@/components/pixel/ThemeSwitch'
 import { NAV_ITEMS } from '@/data/nav'
-import { FOOTER, PROFILE, emailAddress, emailObfuscated } from '@/data/profile'
+import { FOOTER, PROFILE, emailAddress } from '@/data/profile'
 import { CV_AVAILABLE } from '@/data/site'
 import { useTheme } from '@/hooks/useTheme'
 import { scrollToId } from '@/hooks/useLenis'
@@ -118,10 +118,7 @@ export function Footer() {
   )
 }
 
-/**
- * §S10 — a plain mailto in the markup gets harvested within days, so the
- * address is displayed obfuscated and assembled at click time.
- */
+/** Public email address and email-app shortcut. */
 function EmailLink() {
   return (
     <a
@@ -134,7 +131,7 @@ function EmailLink() {
     >
       <IconContact className="flex-none text-[color:var(--brand)]" />
       <span aria-hidden="true" className="underline">
-        {emailObfuscated()}
+        {emailAddress()}
       </span>
       <span className="sr-only">Email Ruby</span>
     </a>

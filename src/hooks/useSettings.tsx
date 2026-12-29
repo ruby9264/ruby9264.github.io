@@ -54,7 +54,7 @@ const META_COLOR: Record<Theme, string> = {
 
 const DEFAULTS: Omit<Settings, 'theme'> = {
   motion: 'system',
-  cursor: true,
+  cursor: false,
   // On by default — see the note on Settings['sound']. A visitor who has
   // already turned it off keeps that: readSettings() prefers what is stored.
   sound: true,

@@ -19,6 +19,7 @@ export type Project = {
   context: string
   overview: string
   cover?: string
+  coverAlt?: string
   links: EvidenceLink[]
   caseStudy?: CaseStudy
 }
@@ -27,6 +28,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'expresstics',
     title: 'ExpressTics',
+    cover: '/media/projects/expresstics.webp',
+    coverAlt: 'Concept illustration of a bus, route map and digital booking ticket',
     subtitle: 'Bus booking · Final-year ISP',
     context: 'Final-year ISP · 2026',
     tags: [{ label: 'Digital Solutions' }, { label: 'System Development' }, { label: 'Business Computing' }],
@@ -50,6 +53,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'ecofootprint',
     title: 'EcoFootPrint',
+    cover: '/media/projects/ecofootprint.webp',
+    coverAlt: 'Concept illustration of an eco-tourism landscape and mobile travel booking',
     subtitle: 'Digital eco-tourism platform',
     context: 'DEEP Ideation Hackathon · 2026',
     tags: [{ label: 'Business Analysis' }, { label: 'Market Research' }, { label: 'Strategy' }, { label: 'UI/UX' }],
@@ -73,6 +78,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'infinitygames',
     title: 'InfinityGames',
+    cover: '/media/projects/infinitygames.webp',
+    coverAlt: 'Concept illustration of project tasks, milestones and stakeholder connections',
     subtitle: 'Project management dashboard',
     context: 'Information System Analysis Module · 2024–2025',
     tags: [{ label: 'Stakeholder Analysis' }, { label: 'Process Modelling' }, { label: 'Project Systems' }],
@@ -95,6 +102,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'retail-social',
     title: 'Retail Camping & Social Media Platforms',
+    cover: '/media/projects/retail-social.webp',
+    coverAlt: 'Concept illustration of camping retail and social media websites connected to a database',
     subtitle: 'Responsive websites and database-backed systems',
     context: 'Web Development Modules · 2023–2026',
     tags: [{ label: 'Digital Solutions' }, { label: 'Web Development' }, { label: 'System Documentation' }],
@@ -113,6 +122,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'relational-databases',
     title: 'Relational Database Designs',
+    cover: '/media/projects/relational-databases.webp',
+    coverAlt: 'Concept illustration of relational tables, keys and a connected database',
     subtitle: 'Business requirements translated into structured data',
     context: 'Database Modules · 2024–2026',
     tags: [{ label: 'Information Management' }, { label: 'SQL' }, { label: 'Data Modelling' }],
@@ -130,8 +141,8 @@ export const PROJECTS: Project[] = [
   },
 ]
 
-export const WORK_HEADING = 'Selected work'
-export const WORK_INTRO = 'Business needs, research and practical digital solutions — explored through academic projects and collaborative work.'
+export const WORK_HEADING = 'Selected project work'
+export const WORK_INTRO = 'Academic and collaborative projects connecting business needs with system design, research and implementation. Each case study brings together the problem, analysis and deliverables.'
 export const OPEN_CASE_STUDY = 'Open case study'
 export const CASE_STUDY_SECTIONS: Array<{ key: keyof CaseStudy; heading: string }> = [
   { key: 'problem', heading: 'Business problem' },

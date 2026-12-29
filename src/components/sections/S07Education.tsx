@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Section } from '@/components/layout/Section'
 import { Panel } from '@/components/pixel/Panel'
 import { GlyphMedal } from '@/components/pixel/SkillIcons'
@@ -8,22 +7,17 @@ import {
   CERTIFICATIONS_HEADING,
   EDUCATION,
   EDUCATION_HEADING,
-  type EducationSlot,
+  type EducationEntry,
 } from '@/data/education'
-import { useInViewOnce } from '@/hooks/useInViewOnce'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-/**
- * §S07 — credentials as game save-file slots, because this is a scanning
- * task rather than a reading one and a consistent shape reads instantly.
- */
+/** Education and selected training, with evidence previews when available. */
 export function S07Education() {
   return (
     <Section id="education" title={EDUCATION_HEADING}>
       <ol className="flex flex-col gap-8">
-        {EDUCATION.map((slot) => (
-          <li key={slot.slot}>
-            <SaveSlot slot={slot} />
+        {EDUCATION.map((entry) => (
+          <li key={entry.title}>
+            <EducationCard entry={entry} />
           </li>
         ))}
       </ol>
@@ -70,57 +64,19 @@ export function S07Education() {
   )
 }
 
-function SaveSlot({ slot }: { slot: EducationSlot }) {
-  const [ref, seen] = useInViewOnce<HTMLDivElement>(0.4)
-  const reducedMotion = useReducedMotion()
-  const hasBar = typeof slot.progress === 'number'
-  const [filled, setFilled] = useState(false)
-
-  // §S07: the bar fills once on entry, in steps(20) over 800ms. The *width*
-  // is state, not an animation end-state — if the transition never runs the
-  // bar still shows the real figure instead of an empty trough.
-  useEffect(() => {
-    if (!seen) return
-    const t = setTimeout(() => setFilled(true), 0)
-    return () => clearTimeout(t)
-  }, [seen])
-
+function EducationCard({ entry }: { entry: EducationEntry }) {
   return (
-    <div ref={ref}>
-      <Panel variant="window" title={`${slot.slot} — ${slot.status}`}>
-        <h3 className="font-ui text-h3 font-bold">{slot.title}</h3>
-        {slot.subtitle ? (
-          <p className="mt-1 font-ui text-body text-[color:var(--ink-soft)]">{slot.subtitle}</p>
-        ) : null}
-        <p className="mt-3 text-[color:var(--ink-soft)]">{slot.institution}</p>
-        {slot.dates ? <p className="mt-1 text-small text-[color:var(--ink-mute)]">{slot.dates}</p> : null}
-        <EvidenceLinks links={slot.links} />
-
-        {hasBar ? (
-          <div className="mt-6">
-            <div
-              role="progressbar"
-              aria-valuenow={slot.progress}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label={`${slot.title} progress`}
-              className="dither dither-25 h-4 w-full border-2 border-[color:var(--line)]"
-            >
-              <span
-                aria-hidden="true"
-                className="block h-full bg-[color:var(--brand)]"
-                style={{
-                  width: filled ? `${slot.progress}%` : '0%',
-                  transition: reducedMotion ? undefined : 'width 800ms steps(20)',
-                }}
-              />
-            </div>
-            <p className="mt-2 text-small text-[color:var(--ink-mute)]">
-              {slot.progress}% complete
-            </p>
-          </div>
-        ) : null}
-      </Panel>
-    </div>
+    <Panel>
+      <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-small font-semibold text-[color:var(--ink-soft)]">
+        <span>{entry.dates}</span>
+        {entry.status === 'IN PROGRESS' ? <span className="rounded-full bg-[color:var(--bg-sunken)] px-3 py-1">In progress</span> : null}
+      </p>
+      <h3 className="font-ui text-h3 font-bold">{entry.title}</h3>
+      {entry.subtitle ? (
+        <p className="mt-1 font-ui text-body text-[color:var(--ink-soft)]">{entry.subtitle}</p>
+      ) : null}
+      <p className="mt-3 text-[color:var(--ink-soft)]">{entry.institution}</p>
+      <EvidenceLinks links={entry.links} />
+    </Panel>
   )
 }

@@ -243,7 +243,7 @@ export function FloatingBot() {
             'w-[calc(100vw-32px)] md:w-[220px]',
           )}
         >
-          <MenuItem onSelect={() => go('work')}>Work</MenuItem>
+          <MenuItem onSelect={() => go('work')}>Project work</MenuItem>
           <MenuItem onSelect={() => go('skills')}>Skills</MenuItem>
           {CV_AVAILABLE ? (
             <MenuItem href={PROFILE.cv}>

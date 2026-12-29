@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useRef, useState } from 'react'
 import { cx } from '@/lib/cx'
 import { Section } from '@/components/layout/Section'
 import { Panel } from '@/components/pixel/Panel'
+import { PixelButton } from '@/components/pixel/PixelButton'
 import { CaseStudyModal } from './CaseStudyModal'
 import { ProjectTags } from './ProjectTags'
 import { OPEN_CASE_STUDY, PROJECTS, WORK_HEADING, WORK_INTRO, type Project } from '@/data/projects'
@@ -9,10 +10,11 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { scrollToId } from '@/hooks/useLenis'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 
-/** Release past this share of the card's width to advance (§S06). */
-const ADVANCE_RATIO = 0.25
+/** A short, deliberate swipe should work even on a narrow phone. */
+const ADVANCE_RATIO = 0.16
 /** Only treat a gesture as a drag once it is clearly horizontal (§S06). */
-const HORIZONTAL_BIAS = 1.5
+const HORIZONTAL_BIAS = 1.25
+const wrapProjectIndex = (index: number) => ((index % PROJECTS.length) + PROJECTS.length) % PROJECTS.length
 
 /**
  * §S06 — the card deck. The most deliberate interaction on the site, because
@@ -49,10 +51,7 @@ export function S06Work() {
   const single = PROJECTS.length === 1
 
   const go = useCallback((next: number) => {
-    setActive((current) => {
-      const target = Math.max(0, Math.min(PROJECTS.length - 1, next))
-      return target === current ? current : target
-    })
+    setActive(wrapProjectIndex(next))
   }, [])
 
   /**
@@ -75,7 +74,7 @@ export function S06Work() {
   /* ---------------- drag ---------------- */
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (single || openProject) return
+    if (single || openProject || !e.isPrimary || e.button !== 0) return
     didDrag.current = false
     pointer.current = { id: e.pointerId, x: e.clientX, y: e.clientY, captured: false }
   }
@@ -110,11 +109,19 @@ export function S06Work() {
 
     if (p.captured) {
       const width = deckRef.current?.offsetWidth ?? 1
-      if (Math.abs(drag) > width * ADVANCE_RATIO) {
-        go(active + (drag < 0 ? 1 : -1))
+      // Read the release position directly; React's last rendered drag can lag.
+      const distance = e.clientX - p.x
+      if (Math.abs(distance) >= Math.min(64, width * ADVANCE_RATIO)) {
+        go(active + (distance < 0 ? 1 : -1))
       }
     }
 
+    setDragging(false)
+    setDrag(0)
+  }
+
+  const cancelDrag = () => {
+    pointer.current = null
     setDragging(false)
     setDrag(0)
   }
@@ -133,15 +140,16 @@ export function S06Work() {
       <div
         ref={deckRef}
         className="relative mx-auto w-full max-w-[560px]"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Project work"
         onKeyDown={(e) => {
           if (single) return
-          if (e.key === 'ArrowRight') {
-            e.preventDefault()
-            go(active + 1)
-          } else if (e.key === 'ArrowLeft') {
-            e.preventDefault()
-            go(active - 1)
-          }
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+          e.preventDefault()
+          const next = wrapProjectIndex(active + (e.key === 'ArrowRight' ? 1 : -1))
+          go(next)
+          requestAnimationFrame(() => cardRefs.current[next]?.focus({ preventScroll: true }))
         }}
       >
         {/*
@@ -155,8 +163,8 @@ export function S06Work() {
         */}
         <div className="relative min-h-[420px]">
           {PROJECTS.map((project, i) => {
-            const offset = i - active
-            if (offset < 0 || offset > 2) return null
+            const offset = wrapProjectIndex(i - active)
+            if (offset > 2) return null
             const isFront = offset === 0
 
             const rotation = isFront
@@ -176,7 +184,7 @@ export function S06Work() {
                 )}
                 style={{
                   transform: `translate(${isFront ? drag : 0}px, ${offset * -8}px) rotate(${rotation}deg)`,
-                  transition: dragging || reducedMotion ? undefined : 'transform 150ms steps(3)',
+                  transition: dragging || reducedMotion ? undefined : 'transform 250ms cubic-bezier(.2,.7,.2,1)',
                 }}
                 {...(!isFront ? { inert: '' as unknown as boolean, 'aria-hidden': true } : {})}
               >
@@ -193,7 +201,8 @@ export function S06Work() {
                   onPointerDown={isFront ? onPointerDown : undefined}
                   onPointerMove={isFront ? onPointerMove : undefined}
                   onPointerUp={isFront ? endDrag : undefined}
-                  onPointerCancel={isFront ? endDrag : undefined}
+                  onPointerCancel={isFront ? cancelDrag : undefined}
+                  onLostPointerCapture={isFront ? cancelDrag : undefined}
                 />
               </div>
             )
@@ -206,7 +215,7 @@ export function S06Work() {
             <div className="col-start-1 row-start-1">
             <ArrowButton
               direction="prev"
-              disabled={active === 0}
+              disabled={single}
               onClick={() => go(active - 1)}
             />
             </div>
@@ -235,12 +244,15 @@ export function S06Work() {
             <div className="col-start-3 row-start-1">
             <ArrowButton
               direction="next"
-              disabled={active === PROJECTS.length - 1}
+              disabled={single}
               onClick={() => go(active + 1)}
             />
             </div>
           </div>
         ) : null}
+        <p aria-live="polite" aria-atomic="true" className="sr-only">
+          {active + 1} / {PROJECTS.length} — {PROJECTS[active].title}
+        </p>
       </div>
 
       {openProject ? <CaseStudyModal project={openProject} onClose={closeCaseStudy} /> : null}
@@ -261,6 +273,7 @@ type ProjectCardProps = {
   onPointerMove?: (e: React.PointerEvent) => void
   onPointerUp?: (e: React.PointerEvent) => void
   onPointerCancel?: (e: React.PointerEvent) => void
+  onLostPointerCapture?: (e: React.PointerEvent) => void
 }
 
 /**
@@ -282,7 +295,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(function Projec
     data-grab={isFront || undefined}
     data-grabbing={dragging || undefined}
     onKeyDown={(e) => {
-      if (isFront && e.key === 'Enter') {
+      if (isFront && e.target === e.currentTarget && e.key === 'Enter') {
         e.preventDefault()
         onOpen()
       }
@@ -324,33 +337,34 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(function Projec
 
       <p className="mt-4 text-small text-[color:var(--ink-mute)]">{project.context}</p>
 
-      <button
-        type="button"
+      <PixelButton
+        tone="secondary"
         onClick={() => { if (!shouldSuppressClick?.()) onOpen() }}
         tabIndex={isFront ? 0 : -1}
-        className="mt-6 flex min-h-[44px] items-center gap-2 font-ui text-label font-semibold uppercase tracking-[0.08em] text-[color:var(--ink)] underline"
+        className="mt-6"
+        icon={<span>▸</span>}
       >
-        <span aria-hidden="true">▸</span>
         {OPEN_CASE_STUDY}
         <span className="sr-only"> for {project.title}</span>
-      </button>
+      </PixelButton>
     </Panel>
   </div>
   )
 })
 
-/**
- * §S06 edge case: a missing cover falls back to a dither block carrying the
- * project's initial in Silkscreen. No covers exist yet, so this is what every
- * card shows.
- */
+/** Project concept artwork; local public paths follow the deployment base. */
 function Cover({ project }: { project: Project }) {
   if (project.cover) {
     return (
       <img
-        src={project.cover}
-        alt=""
-        className="h-[160px] w-full border-2 border-[color:var(--line)] object-cover"
+        src={project.cover.startsWith('/') ? `${import.meta.env.BASE_URL}${project.cover.slice(1)}` : project.cover}
+        alt={project.coverAlt ?? ''}
+        width={1000}
+        height={563}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="aspect-video w-full rounded border border-[color:var(--line)] object-cover"
       />
     )
   }

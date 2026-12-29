@@ -31,7 +31,7 @@ export const EXPERIENCE: Station[] = [
     period: '2024',
     year: '2024',
     mode: 'Remote',
-    links: [{ label: 'View research & writing', href: '/media/Standfirst_volunteer.pdf', sample: true }],
+    links: [{ label: 'View research & writing', href: '/media/Standfirst_volunteer.pdf' }],
     bullets: [
       'Produced 10+ research reports and business materials using structured multi-source research',
       'Communicated research findings through clear, audience-focused content',
@@ -50,14 +50,14 @@ export const EXPERIENCE: Station[] = [
     ],
   },
   {
-    role: 'Volunteer Coordinator',
-    organisation: 'Green Go Environmental Initiative, NMA University',
+    role: 'Environmental Campaign Volunteer',
+    organisation: 'Go Green Campaign, NMA University',
     period: '2024',
     year: '2024',
     mode: 'In-person',
-    links: [{ label: 'View campaign evidence', href: '/media/Gogreen-volunteer.jpg', sample: true }],
+    links: [{ label: 'View volunteer certificate', href: '/media/Gogreen-volunteer.jpg' }],
     bullets: [
-      'Coordinated 3 community environmental campaigns reaching 50+ student participants, handling logistics, stakeholder comms, and on-ground execution in a cross-functional team',
+      'Participated as a volunteer in NMA University’s 2024 Go Green Campaign; received a certificate of appreciation',
     ],
   },
 ]
